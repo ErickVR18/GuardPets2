@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Administrador - Guard Pets</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f4f9; color: #333; }
+        header { background-color: #2a1f10; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header a { color: white; text-decoration: none; font-weight: 600; }
+        main { padding: 30px; max-width: 960px; margin: 20px auto; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .dashboard-section { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .dashboard-section h2 { font-family: 'Merriweather Sans', sans-serif; color: #3d2e16; border-left: 4px solid #d9ba7a; padding-left: 10px; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f9f9f9; padding: 10px; border-radius: 8px; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center; }
+        .inline-form { display:grid; grid-template-columns: 1fr 1fr 1fr 140px 120px; gap:10px; align-items:end; }
+        .inline-form input, .inline-form select { padding:10px; border:1px solid #ddd; border-radius:8px; }
+        .btn { background: linear-gradient(to right, #d9ba7a, #ffcc5c); color: #3d2e16; padding: 10px 16px; border: none; border-radius: 50px; cursor: pointer; font-weight:600; }
+        .btn:hover { transform: translateY(-2px); }
+        .danger { background: #e74c3c; color:#fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Painel do Administrador</h1>
+        <nav>
+            <a href="index.html">Voltar para a Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="admin-info-section" class="dashboard-section">
+            <h2>Minhas Informações</h2>
+            <div id="admin-info"></div>
+        </section>
+
+        <section id="user-register-section" class="dashboard-section">
+            <h2>Registrar novo usuário</h2>
+            <form id="user-form" class="inline-form">
+                <div>
+                    <label for="user-name">Nome</label>
+                    <input id="user-name" type="text" placeholder="Nome" required>
+                </div>
+                <div>
+                    <label for="user-email">E-mail</label>
+                    <input id="user-email" type="email" placeholder="email@exemplo.com" required>
+                </div>
+                <div>
+                    <label for="user-pass">Senha</label>
+                    <input id="user-pass" type="password" placeholder="Senha" required>
+                </div>
+                <div>
+                    <label for="user-role">Função</label>
+                    <select id="user-role">
+                        <option value="user">user</option>
+                        <option value="admin">admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+        </section>
+
+        <section id="user-database-section" class="dashboard-section">
+            <h2>Usuários Cadastrados</h2>
+            <div id="user-list"></div>
+        </section>
+
+        <section id="api-consumption-section" class="dashboard-section">
+            <h2>Dados da API Externa</h2>
+            <button id="refresh-api" class="btn" style="margin-bottom:10px">Atualizar</button>
+            <div id="api-data"></div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

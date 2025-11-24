@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guard Pets</title>
+    <link rel="icon" href="ICON.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base responsiva e correções de overflow */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; }
+        img, video { max-width: 100%; height: auto; }
+
+        /* Variáveis CSS para modo claro/escuro */
+        :root {
+            --bg-color: #fefefe;
+            --text-color: #333;
+            --header-bg: var(--footer-bg);
+            --header-text: white;
+            --section-bg: #f8f8f8;
+            --sobre-bg: #2a1f10;
+            --sobre-text: white;
+            --action-box-bg: #fff;
+            --action-box-text: #3d2e16;
+            --action-box-p: #666;
+            --contato-bg: #f0f0f0;
+            --contato-text: #3d2e16;
+            --contato-p: #555;
+            --footer-bg: #2a1f10;
+            --btn-bg: #3d2e16;
+            --btn-hover: #5a3e1c;
+            --header-h: 0px;
+            --banner-gradient: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.45) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.55));
+        }
+
+
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: relative;
+            z-index: 100;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header img {
+            height: 80px;
+        }
+        
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #d9ba7a;
+        }
+        
+
+        
+
+
+        /* Menu hambúrguer responsivo */
+        nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            width: 40px;
+            height: 32px;
+            position: relative;
+        }
+        
+        .menu-toggle span {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            height: 3px;
+            background: var(--header-text);
+            border-radius: 2px;
+            transition: transform 0.3s ease, top 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .menu-toggle span:nth-child(1) { top: 8px; }
+        .menu-toggle span:nth-child(2) { top: 15px; }
+        .menu-toggle span:nth-child(3) { top: 22px; }
+        
+        .menu-toggle.open span:nth-child(1) { top: 15px; transform: rotate(45deg); }
+        .menu-toggle.open span:nth-child(2) { opacity: 0; }
+        .menu-toggle.open span:nth-child(3) { top: 15px; transform: rotate(-45deg); }
+
+        @media (max-width: 768px) {
+            header { position: relative; }
+            .menu-toggle { display: inline-block; }
+            nav {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background-color: var(--header-bg);
+                display: flex;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                width: 75%;
+                max-width: 320px;
+                transform: translateX(110%);
+                transition: transform 0.3s ease;
+                box-shadow: -6px 0 12px rgba(0,0,0,0.2);
+                z-index: 9999;
+            }
+            
+            nav a {
+                padding: 10px 0;
+                font-size: 1.1rem;
+            }
+            
+            nav[data-visible="true"] { transform: translateX(0); }
+            
+
+        }
+        
+        @media (min-width: 769px) {
+            .menu-toggle { display: none; }
+            nav { position: static; transform: none !important; box-shadow: none; }
+        }
+        
+        .banner-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - var(--header-h));
+            min-height: 520px;
+            overflow: hidden;
+        }
+        
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 4px 14px rgba(0,0,0,0.55);
+        }
+        .banner::after{content:"";position:absolute;inset:0;background-image:var(--banner-gradient);z-index:1;pointer-events:none}
+        .banner-slides{position:absolute;inset:0;z-index:0}
+        .banner-slides .slide{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity .8s ease}
+        .banner-slides .slide.active{opacity:1}
+        
+        @media (max-width: 768px) {
+            .banner-container, .banner {
+                height: calc(100vh - var(--header-h));
+                min-height: 500px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .banner { background-attachment: fixed; }
+        }
+        
+        .banner-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+        
+        .banner-tagline {
+            font-family: 'Merriweather Sans', 'Times New Roman', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #d9ba7a;
+        }
+        
+        .banner-heading {
+            font-family: 'Merriweather Sans', 'Times New Roman', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        
+        .banner-heading span {
+            color: #ffcc5c;
+            text-shadow: 0 0 10px rgba(255, 204, 92, 0.4);
+        }
+        
+        .banner-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .banner-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #d9ba7a, #ffcc5c);
+            color: #3d2e16;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .banner-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ffcc5c, #ffd893);
+        }
+        
+        .banner-pawprints {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            gap: 20px;
+            opacity: 0.7;
+            z-index: 2;
+        }
+        
+        .pawprint {
+            width: 40px;
+            height: 40px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9ba7a'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm-7 6a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm14 0a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm-7 5a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: bounce 2s infinite;
+        }
+        
+        .pawprint:nth-child(2) { animation-delay: 0.3s; }
+        .pawprint:nth-child(3) { animation-delay: 0.6s; }
+        .pawprint:nth-child(4) { animation-delay: 0.9s; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .banner-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;border-radius:50%;background:#3d2e16;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+        .banner-nav.prev{left:20px}
+        .banner-nav.next{right:20px}
+        .banner-nav:hover{background:#5a3e1c}
+        .banner-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+        .banner-dots .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);border:none;padding:0;cursor:pointer}
+        .banner-dots .dot.active{background:#ffcc5c;transform:scale(1.2)}
+        
+        /* Restante do CSS mantido com pequenas melhorias */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            background-color: var(--section-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .action-box {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            background-color: var(--action-box-bg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+        }
+        
+        .action-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .action-box img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .action-box h3 {
+            margin: 20px 0 10px;
+            font-family: 'Merriweather Sans', sans-serif;
+            font-size: 1.5rem;
+            color: var(--action-box-text);
+            transition: color 0.3s;
+        }
+        
+        .action-box p {
+            padding: 0 20px;
+            color: var(--action-box-p);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        
+        .action-box button {
+            background: linear-gradient(to right, #d9ba7a, #ffcc5c);
+            color: #3d2e16;
+            padding: 14px 28px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ffcc5c, #ffd893);
+        }
+        
+        .sobre {
+            background-color: var(--sobre-bg);
+            color: var(--sobre-text);
+            padding: 70px 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .sobre-texto {
+            flex: 1 1 300px;
+            padding-right: 20px;
+            text-align: left;
+        }
+        
+        .sobre-texto h2 {
+            font-family: 'Merriweather Sans', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #d9ba7a;
+        }
+        
+        .sobre img {
+            max-width: 400px;
+            border-radius: 10px;
+            width: 100%;
+            height: auto;
+            filter: brightness(0.9);
+        }
+        
+        .contato {
+            padding: 70px 20px;
+            text-align: center;
+            background-color: var(--contato-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .contato h2 {
+            margin-bottom: 20px;
+            font-family: 'Merriweather Sans', sans-serif;
+            color: var(--contato-text);
+            font-size: 2.2rem;
+            transition: color 0.3s;
+        }
+        
+        .contato p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--contato-p);
+            transition: color 0.3s;
+        }
+        
+        .contato a button {
+            background: linear-gradient(to right, #d9ba7a, #ffcc5c);
+            color: #3d2e16;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contato a button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ffcc5c, #ffd893);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: var(--footer-bg);
+            transition: background-color 0.3s;
+        }
+        
+        footer a img {
+            width: 28px;
+            height: auto;
+            margin: 0 8px;
+            transition: transform 0.3s;
+            filter: brightness(0) invert(1);
+        }
+        
+        footer a:hover img {
+            transform: translateY(-3px);
+        }
+        .user-area{display:flex; align-items:center; gap:10px}
+        .user-role{color:#d9ba7a; font-weight:600}
+        .modal{position: fixed; inset:0; background: rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; z-index:10000}
+        .modal.open{display:flex}
+        .modal-content{background:#fff; padding:20px; border-radius:12px; width:90%; max-width:360px; position:relative; box-shadow:0 6px 24px rgba(0,0,0,.2)}
+        .modal-content h3{margin:0 0 12px; font-family:'Merriweather Sans', sans-serif; color:#3d2e16}
+        .modal-content form{display:flex; flex-direction:column; gap:12px}
+        .modal-content input{padding:10px; border:1px solid #ddd; border-radius:8px; font-size:1rem}
+        .close-modal{position:absolute; top:10px; right:10px; background:transparent; border:none; font-size:22px; cursor:pointer}
+        .content-wrap{max-width:1200px; margin:0 auto}
+        .actions .content-wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px}
+        .actions .action-box{flex:0 0 380px}
+        @media (max-width: 1200px){
+            .actions .content-wrap{justify-content:center}
+            .actions .action-box{flex:1 1 320px}
+        }
+        .sobre .content-wrap{display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:40px}
+    </style>
+</head>
+<body>
+<header>
+    <img src="LOGO PP.png" alt="Guard Pets Logo">
+    <button class="menu-toggle" aria-label="Abrir menu" aria-controls="primary-navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-navigation" data-visible="false">
+        <a href="#sobre-nos">Sobre Nós</a>
+        <a target="_blank" href="PATROCINADOR.png">Parceiros</a>
+        <a target="_blank" href="https://criar.vakinha.com.br/?utm_source=google&utm_medium=cpc&utm_campaign=Vakinha_google_conversao_search_fundo_11_always-on_institucional_home-cpc&utm_content=183364538081&utm_term=vakinha%20online&gad_source=1&gad_campaignid=22579434424&gclid=CjwKCAjw6ZTCBhBOEiwAqfwJd5gi8x-lrPkWo1a6sOI7wmz-rwJ8GAxX6XUJ1vE-FCScBiH9OJET2hoCuJ8QAvD_BwE">Apoie</a>
+
+        <a id="loginLink" href="#">Login</a>
+        <span id="userArea" class="user-area" hidden>
+            <span id="userName"></span>
+            <span id="userRole" class="user-role"></span>
+            <a id="adminLink" href="admin.html" hidden>Área Admin</a>
+            <a id="logoutLink" href="#">Sair</a>
+        </span>
+    </nav>
+</header>
+<div id="loginModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <h3>Entrar</h3>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="E-mail" required>
+      <input type="password" id="loginPass" placeholder="Senha" required>
+      <button type="submit" class="banner-btn">Entrar</button>
+    </form>
+    <button class="close-modal" id="closeLogin">×</button>
+  </div>
+</div>
+
+<!-- BANNER MELHORADO -->
+<div class="banner-container">
+    <div class="banner">
+        <div class="banner-slides">
+            <div class="slide active" style="background-image:url('Canil2.png')"></div>
+            <div class="slide" style="background-image:url('Adoção.jpg')"></div>
+            <div class="slide" style="background-image:url('Castração.jpg')"></div>
+            <div class="slide" style="background-image:url('Denuncia.jpg')"></div>
+        </div>
+        <div class="banner-content">
+            <div class="banner-tagline">Proteção & Cuidado Animal</div>
+            <h1 class="banner-heading">TODAS AS <span>VIDAS</span> IMPORTAM!</h1>
+            <p class="banner-text">Junte-se a nós na missão de proteger, cuidar e encontrar lares amorosos para animais necessitados. Cada gesto de caridade faz a diferença.</p>
+            <a href="#sobre-nos" class="banner-btn">Conheça Nossa Missão</a>
+        </div>
+        <button class="banner-nav prev" aria-label="Slide anterior">‹</button>
+        <button class="banner-nav next" aria-label="Próximo slide">›</button>
+        <div class="banner-dots"></div>
+        <div class="banner-pawprints">
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Conteúdo principal para administradores -->
+<div id="main-content">
+
+<section class="actions">
+  <div class="content-wrap">
+    <div class="action-box">
+        <img src="Castração.jpg" alt="Castração">
+        <h3>Castração!</h3>
+        <p>Marque uma consulta para castração.</p>
+        <a target="_blank" href="index3.html"><button>Saiba mais</button></a>
+    </div>
+    <div class="action-box">
+        <img src="Adoção.jpg" alt="Adoção">
+        <h3>Quero Adotar!</h3>
+        <p>Encontre o pet ideal para sua família.</p>
+        <a target="_blank" href="index5.html"><button>Saiba mais</button></a>
+    </div>
+    <div class="action-box">
+        <img src="Denuncia.jpg" alt="Doação">
+        <h3>Denuncie Maus-Tratos!</h3>
+        <p>Ajude a identificar e salvar animais em risco.</p>
+        <a target="_blank" href="index2.html">
+            <button class="btn-denuncia">Denunciar agora</button>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre-nos">
+  <div class="content-wrap">
+    <div class="sobre-texto">
+        <h2>Sobre a Guard Pets:</h2>
+        <p>Guard Pets é uma organização dedicada ao resgate, cuidado e reabilitação de animais em situação de rua e risco.</p>
+        <p>Nosso objetivo é proporcionar uma segunda chance aos animais abandonados ou que vivem em condições precárias.</p>
+        <p>Atuamos com responsabilidade e amor, contando com uma equipe de voluntários apaixonados e apoiadores solidários.</p>
+        <p>Acreditamos que toda vida importa, e trabalhamos todos os dias para garantir que cada pet tenha uma vida digna e feliz. Junte-se a nós nesta missão!</p>
+    </div>
+    <img src="LOGO VERTICAL.png" alt="Sobre Guard Pets">
+  </div>
+</section>
+
+<section id="info-animais" class="info-animais" style="padding: 40px 20px; text-align: center;">
+    <h2>Informações sobre Animais Domésticos</h2>
+    <p>Aqui você encontrará informações úteis sobre cuidados, saúde e bem-estar de animais domésticos.</p>
+    <div id="user-animal-api" style="max-width: 1000px; margin: 20px auto;"></div>
+    <button id="refresh-api-btn" class="banner-btn">Atualizar API</button>
+    
+</section>
+
+<section class="contato">
+    <h2>Entre em contato conosco</h2>
+    <p>Tem dúvidas, sugestões ou quer se voluntariar? Fale conosco!</p>
+    <a target="_blank" href="index4.html"><button>Ir para o Formulário</button></a>
+</section>
+
+</div> <!-- Fim do main-content -->
+
+<footer>
+    © 2025 Guard Pets - Todos os direitos reservados.
+    <a target="_blank" href="https://www.instagram.com"><img src="instagram-logo.png" alt="Instagram"></a>
+    <a target="_blank" href="https://x.com/home"><img src="twitter (1).png" alt="X/Twitter"></a>
+    <a target="_blank" href="https://www.whatsapp.com/?lang=pt_BR"><img src="whatsapp.png" alt="WhatsApp"></a>
+</footer>
+
+<script>
+    (function() {
+        function setHeaderHeightVar(){
+            const h=document.querySelector('header');
+            if(!h) return;
+            const hh=h.offsetHeight;
+            document.documentElement.style.setProperty('--header-h', hh+'px');
+        }
+        setHeaderHeightVar();
+        window.addEventListener('resize', setHeaderHeightVar);
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('primary-navigation');
+        if (!toggle || !nav) return;
+
+        // Função para alternar o menu
+        function closeMenu() {
+            nav.setAttribute('data-visible', 'false');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.classList.remove('open');
+        }
+
+        toggle.addEventListener('click', () => {
+            const isVisible = nav.getAttribute('data-visible') === 'true';
+            nav.setAttribute('data-visible', String(!isVisible));
+            toggle.setAttribute('aria-expanded', String(!isVisible));
+            toggle.classList.toggle('open', !isVisible);
+            setHeaderHeightVar();
+        });
+
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+
+
+
+        const banner=document.querySelector('.banner');
+        if(banner){
+            const slides=Array.from(banner.querySelectorAll('.banner-slides .slide'));
+            const prev=banner.querySelector('.banner-nav.prev');
+            const next=banner.querySelector('.banner-nav.next');
+            const dotsWrap=banner.querySelector('.banner-dots');
+            let i=0;
+            function renderDots(){
+                if(!dotsWrap) return;
+                dotsWrap.innerHTML=slides.map((_,k)=>`<button class="dot${k===i?' active':''}" aria-label="${k+1}"></button>`).join('');
+                Array.from(dotsWrap.children).forEach((d,k)=>d.addEventListener('click',()=>show(k)));
+            }
+            function update(){
+                slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+                if(dotsWrap){
+                    const ds=dotsWrap.querySelectorAll('.dot');
+                    ds.forEach((d,k)=>d.classList.toggle('active',k===i));
+                }
+            }
+            function show(k){
+                i=(k+slides.length)%slides.length;
+                update();
+            }
+            if(prev)prev.addEventListener('click',()=>show(i-1));
+            if(next)next.addEventListener('click',()=>show(i+1));
+            renderDots();
+            update();
+            let t=setInterval(()=>show(i+1),6000);
+            banner.addEventListener('mouseenter',()=>{clearInterval(t)});
+            banner.addEventListener('mouseleave',()=>{t=setInterval(()=>show(i+1),6000)});
+        }
+
+        const loginLink=document.getElementById('loginLink');
+        const loginModal=document.getElementById('loginModal');
+        const closeLogin=document.getElementById('closeLogin');
+        const loginForm=document.getElementById('loginForm');
+        const userArea=document.getElementById('userArea');
+        const userName=document.getElementById('userName');
+        const userRole=document.getElementById('userRole');
+        const logoutLink=document.getElementById('logoutLink');
+        const adminLink=document.getElementById('adminLink');
+        function seedUsers(){
+            if(!localStorage.getItem('gp_users')){
+                localStorage.setItem('gp_users',JSON.stringify([
+                    {email:'admin@guardpets.org',password:'admin123',name:'ADMIN',role:'admin'},
+                    {email:'user@guardpets.org',password:'user123',name:'Usuário',role:'user'}
+                ]));
+            }
+        }
+        function getUsers(){try{return JSON.parse(localStorage.getItem('gp_users')||'[]');}catch(e){return[];}}
+        function openLogin(e){if(e)e.preventDefault();loginModal.setAttribute('aria-hidden','false');loginModal.classList.add('open');}
+        function closeLoginModal(){loginModal.setAttribute('aria-hidden','true');loginModal.classList.remove('open');}
+        async function loadUserAnimalApi(){
+            const container=document.getElementById('user-animal-api');
+            if(!container) return;
+            container.textContent='Carregando...';
+            try{
+                const [dogRes,catImgRes,catFactRes]=await Promise.all([
+                    fetch('https://dog.ceo/api/breeds/image/random'),
+                    fetch('https://api.thecatapi.com/v1/images/search'),
+                    fetch('https://catfact.ninja/fact')
+                ]);
+                const dogJson=await dogRes.json();
+                const catImgJson=await catImgRes.json();
+                const catFactJson=await catFactRes.json();
+                const dogImg=dogJson.message;
+                const catImg=(Array.isArray(catImgJson)&&catImgJson[0])?catImgJson[0].url:'';
+                const catFact=catFactJson.fact||'';
+                container.innerHTML=
+                    `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px;">
+                        <div>
+                            <h3 style="margin-top:0">Cachorro</h3>
+                            <img src="${dogImg}" alt="Dog" style="width:100%; border-radius:12px; object-fit:cover">
+                        </div>
+                        <div>
+                            <h3 style="margin-top:0">Gato</h3>
+                            <img src="${catImg}" alt="Cat" style="width:100%; border-radius:12px; object-fit:cover">
+                        </div>
+                        <div style="grid-column:1/-1">
+                            <h3 style="margin-top:0">Você sabia?</h3>
+                            <p>${catFact}</p>
+                        </div>
+                    </div>`;
+            }catch(_){
+                container.textContent='Erro ao carregar dados.';
+            }
+        }
+
+        const refreshApiBtn=document.getElementById('refresh-api-btn');
+        if(refreshApiBtn)refreshApiBtn.addEventListener('click',e=>{e.preventDefault();loadUserAnimalApi();});
+
+        function updateUI(){
+            const s=localStorage.getItem('gp_session');
+            const mainContent=document.getElementById('main-content');
+            const infoAnimais=document.getElementById('info-animais');
+            if(s){
+                const u=JSON.parse(s);
+                if(loginLink)loginLink.style.display='none';
+                if(userArea)userArea.style.display='flex';
+                if (userName) {
+                    if (u.role === 'admin') {
+                        userName.textContent = '';
+                    } else {
+                        userName.textContent = u.name;
+                    }
+                }
+                if(userRole)userRole.textContent=u.role;
+                if(adminLink)adminLink.hidden=u.role!=='admin';
+                if(mainContent)mainContent.style.display='block';
+            }else{
+                if(loginLink)loginLink.style.display='';
+                if(userArea)userArea.style.display='none';
+                if(mainContent)mainContent.style.display='block';
+            }
+            if(infoAnimais)infoAnimais.style.display='block';
+            loadUserAnimalApi();
+        }
+        if(loginLink)loginLink.addEventListener('click',openLogin);
+        if(closeLogin)closeLogin.addEventListener('click',closeLoginModal);
+        if(loginModal)loginModal.addEventListener('click',e=>{if(e.target===loginModal)closeLoginModal();});
+        if(logoutLink)logoutLink.addEventListener('click',e=>{e.preventDefault();localStorage.removeItem('gp_session');updateUI();});
+        if(loginForm)loginForm.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('loginEmail').value.trim().toLowerCase();const pass=document.getElementById('loginPass').value;const u=getUsers().find(x=>x.email.toLowerCase()===email&&x.password===pass);if(!u){alert('Credenciais inválidas');return;}let apiData=null;try{const r=await fetch('https://randomuser.me/api/?nat=br');const j=await r.json();apiData={city:j.results[0]?.location?.city,avatar:j.results[0]?.picture?.thumbnail};}catch(_){ }const session={name:u.name,email:u.email,role:u.role,api:apiData};localStorage.setItem('gp_session',JSON.stringify(session));updateUI();closeLoginModal();});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLoginModal();});
+        seedUsers();updateUI();
+    })();
+</script>
+</body>
+</html>
